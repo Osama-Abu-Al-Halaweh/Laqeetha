@@ -41,7 +41,10 @@
 
     <div class="form-field">
         <label for="student-password">Password</label>
-        <input id="student-password" name="password" type="password" required />
+        <div class="password-field">
+            <input id="student-password" name="password" type="password" autocomplete="new-password" required />
+            <partial name="_PasswordToggle" />
+        </div>
         <span class="field-error" data-error-for="password"></span>
     </div>
 
@@ -78,7 +81,10 @@
 
     <div class="form-field">
         <label for="officer-password">Password</label>
-        <input id="officer-password" name="password" type="password" required />
+        <div class="password-field">
+            <input id="officer-password" name="password" type="password" autocomplete="new-password" required />
+            <partial name="_PasswordToggle" />
+        </div>
         <span class="field-error" data-error-for="password"></span>
     </div>
 
@@ -88,5 +94,6 @@
 <p>Already have an account? <a href="/Account/Login">Log in</a></p>
 
 @section Scripts {
+    <script src="~/js/password-toggle.js" asp-append-version="true"></script>
     <script src="~/js/register.js" asp-append-version="true"></script>
 }

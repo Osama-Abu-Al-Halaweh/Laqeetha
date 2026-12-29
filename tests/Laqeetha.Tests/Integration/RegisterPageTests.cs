@@ -44,6 +44,20 @@ public class RegisterPageTests : IntegrationTestBase
         Assert.Contains("data-error-for=\"employeeNumber\"", html);
     }
 
+    // LAQ-84: every password field of the two forms is hidden when the page opens and has its own eye button.
+    [Fact]
+    public async Task EveryPasswordField_HasTheShowPasswordButton()
+    {
+        var client = AuthenticationHelper.CreateClient(Factory);
+
+        var html = await client.GetStringAsync(Url);
+
+        var passwordFields = html.Split("type=\"password\" autocomplete=\"new-password\"").Length - 1;
+        Assert.True(passwordFields >= 2, "Both forms must have a password field.");
+        Assert.Equal(passwordFields, PasswordToggles.FindIn(html).Count);
+        Assert.Contains("src=\"/js/password-toggle.js", html);
+    }
+
     [Theory]
     [InlineData("Student", "/FoundItems")]
     [InlineData("SecurityOfficer", "/FoundItems/Manage")]
