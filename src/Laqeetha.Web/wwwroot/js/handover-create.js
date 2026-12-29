@@ -28,8 +28,8 @@
         setField("name", claim.claimant.firstName + " " + claim.claimant.lastName);
         setField("studentId", claim.claimant.studentId);
         setField("itemName", claim.itemName);
-        setField("claimStatus", claim.claimStatus);
-        setField("itemStatus", claim.itemStatus);
+        api.showStatus(recipientSection.querySelector('[data-recipient="claimStatus"]'), claim.claimStatus);
+        api.showStatus(recipientSection.querySelector('[data-recipient="itemStatus"]'), claim.itemStatus);
         recipientSection.hidden = false;
 
         // Only an Approved claim whose item is still Reserved can be handed over.

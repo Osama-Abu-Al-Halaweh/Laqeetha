@@ -2,13 +2,14 @@
     ViewData["Title"] = "Found Items Management";
 }
 
-<h1>Found Items Management</h1>
-
 @* The Claims Review button keeps Record Handover within 3 clicks on a phone, where the links are behind the menu button (NFR-06). *@
-<p class="button-row">
-    <a class="btn" href="/FoundItems/Create">Register Found Item</a>
-    <a class="btn btn-secondary" href="/Claims/Review">Claims Review</a>
-</p>
+<div class="page-header">
+    <h1>Found Items Management</h1>
+    <div class="button-row">
+        <a class="btn" href="/FoundItems/Create">Register Found Item</a>
+        <a class="btn btn-secondary" href="/Claims/Review">Claims Review</a>
+    </div>
+</div>
 
 @* Messages of the Delete action (US-14): a success message, or the API message when the item cannot be deleted. *@
 <div id="page-messages">
@@ -45,8 +46,10 @@
         </div>
     </div>
 
-    <button type="submit" class="btn">Search</button>
-    <button type="button" class="btn btn-secondary" id="clear-filters">Clear</button>
+    <div class="button-row">
+        <button type="submit" class="btn">Search</button>
+        <button type="button" class="btn btn-secondary" id="clear-filters">Clear</button>
+    </div>
 </form>
 
 @* The rows are added by found-items-manage.js with the data of GET /api/found-items (all statuses for Officers). *@

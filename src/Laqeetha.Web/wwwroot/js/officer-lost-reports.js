@@ -23,6 +23,7 @@
         reports.forEach(function (report) {
             tableBody.appendChild(buildRow(report));
         });
+        api.labelCells(table);
 
         emptyState.hidden = reports.length > 0;
         table.hidden = reports.length === 0;
@@ -32,14 +33,14 @@
         const row = document.createElement("tr");
         addCell(row, report.itemName);
         addCell(row, report.location);
-        addCell(row, report.dateLost);
+        addCell(row, report.dateLost).className = "cell-date";
 
-        const status = addCell(row, report.status);
-        status.className = "status status-" + report.status.toLowerCase();
+        api.showStatus(addCell(row, ""), report.status);
 
-        addCell(row, ownerName(report.owner));
+        addCell(row, ownerName(report.owner)).className = "cell-owner";
 
         const viewCell = addCell(row, "");
+        viewCell.className = "row-actions";
         const viewButton = document.createElement("button");
         viewButton.type = "button";
         viewButton.className = "btn btn-small";
@@ -65,7 +66,7 @@
         setDetail("description", report.description);
         setDetail("location", report.location);
         setDetail("dateLost", report.dateLost);
-        setDetail("status", report.status);
+        api.showStatus(details.querySelector('[data-detail="status"]'), report.status);
         setDetail("owner", ownerName(report.owner));
         setDetail("studentId", report.owner ? report.owner.studentId : "");
         setDetail("createdAt", new Date(report.createdAt).toLocaleString());

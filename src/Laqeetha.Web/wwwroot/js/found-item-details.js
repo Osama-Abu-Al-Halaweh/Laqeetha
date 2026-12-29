@@ -28,6 +28,7 @@
         ["itemName", "description", "location", "dateFound", "status"].forEach(function (name) {
             api.setText(details.querySelector('[data-detail="' + name + '"]'), item[name]);
         });
+        api.showStatus(details.querySelector('[data-detail="status"]'), item.status);
 
         detailsList.hidden = false;
         form.hidden = false;

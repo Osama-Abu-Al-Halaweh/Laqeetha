@@ -56,6 +56,7 @@
         items.forEach(function (item) {
             tableBody.appendChild(buildRow(item));
         });
+        api.labelCells(table);
 
         emptyState.hidden = items.length > 0;
         table.hidden = items.length === 0;
@@ -66,12 +67,11 @@
         addCell(row, item.itemName);
         addCell(row, item.description);
         addCell(row, item.location);
-        addCell(row, item.dateFound);
+        addCell(row, item.dateFound).className = "cell-date";
 
-        const status = addCell(row, item.status);
-        status.className = "status status-" + item.status.toLowerCase();
+        api.showStatus(addCell(row, ""), item.status);
 
-        addCell(row, new Date(item.createdAt).toLocaleDateString());
+        addCell(row, new Date(item.createdAt).toLocaleDateString()).className = "cell-date";
 
         // Only an Available item can be edited (FR-13) or deleted (FR-14). Reserved and Returned items get no controls.
         const actions = addCell(row, "");

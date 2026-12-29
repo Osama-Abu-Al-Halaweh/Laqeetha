@@ -26,7 +26,7 @@
         }
 
         const claim = result.data;
-        setField(claimSection, "claim", "claimStatus", claim.claimStatus);
+        api.showStatus(claimSection.querySelector('[data-claim="claimStatus"]'), claim.claimStatus);
         setField(claimSection, "claim", "proofDetails", claim.proofDetails);
         setField(claimSection, "claim", "createdAt", new Date(claim.createdAt).toLocaleString());
         setField(claimSection, "claim", "reviewedAt",
@@ -49,6 +49,7 @@
         ["itemName", "description", "location", "dateFound", "status"].forEach(function (name) {
             setField(itemSection, "item", name, item[name]);
         });
+        api.showStatus(itemSection.querySelector('[data-item="status"]'), item.status);
         itemSection.hidden = false;
 
         // The decision actions are only for a Pending claim.

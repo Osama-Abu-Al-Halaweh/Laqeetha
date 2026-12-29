@@ -14,6 +14,17 @@ Checks for the access matrix (FR-05), NFR-04 (plain text only) and NFR-06 (3-cli
 
 All tests pass: `dotnet test` runs 519 tests (484 before this ticket, 35 new) with 0 failures.
 
+**Note (2026-12-29):** the pages were restyled in LAQ-84 to LAQ-88, after the checks in this document. The results below are for the pages before that change. The check on the live site after the change is not done yet.
+On a phone the links are now behind a menu button, so the clicks of NFR-06 were counted again at 375 px wide, in Microsoft Edge on a computer with a separate demo database. The counting rule is the same, and opening the menu is one click:
+
+| Operation | Path at 375 px | Clicks |
+|---|---|---|
+| Create Lost Report (Student) | Menu → My Lost Reports → Report a Lost Item | 3 |
+| Submit Claim (Student) | View details | 1 |
+| Approve Claim (Officer) | Claims Review (button on the page) → View | 2 |
+| Reject Claim (Officer) | Claims Review (button on the page) → View | 2 |
+| Record Handover (Officer) | Claims Review (button on the page) → View → Record Handover | 3 |
+
 How the checks were run:
 - Integration tests run against SQL Server (the docker compose database).
 - The browser checks used the application in the Development environment with a separate demo database, in Microsoft Edge, for a Student and a Security Officer.

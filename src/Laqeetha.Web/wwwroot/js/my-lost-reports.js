@@ -25,6 +25,7 @@
         reports.forEach(function (report) {
             tableBody.appendChild(buildRow(report));
         });
+        api.labelCells(table);
 
         // AC-2: no reports -> the empty state instead of the table.
         emptyState.hidden = reports.length > 0;
@@ -36,10 +37,9 @@
         addCell(row, report.itemName);
         addCell(row, report.description);
         addCell(row, report.location);
-        addCell(row, report.dateLost);
+        addCell(row, report.dateLost).className = "cell-date";
 
-        const status = addCell(row, report.status);
-        status.className = "status status-" + report.status.toLowerCase();
+        api.showStatus(addCell(row, ""), report.status);
 
         // Only an Open report can be changed (BR-04): Resolved reports get no controls.
         const actions = addCell(row, "");
