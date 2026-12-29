@@ -53,6 +53,7 @@
         items.forEach(function (item) {
             tableBody.appendChild(buildRow(item));
         });
+        api.labelCells(table);
 
         emptyState.hidden = items.length > 0;
         table.hidden = items.length === 0;
@@ -63,7 +64,7 @@
         addCell(row, item.itemName);
         addCell(row, item.description);
         addCell(row, item.location);
-        addCell(row, item.dateFound);
+        addCell(row, item.dateFound).className = "cell-date";
 
         // Each item links to its details page, where the Student can claim it (US-17).
         const actions = addCell(row, "");

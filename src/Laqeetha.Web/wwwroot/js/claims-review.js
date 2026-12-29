@@ -42,6 +42,7 @@
         claims.forEach(function (claim) {
             tableBody.appendChild(buildRow(claim));
         });
+        api.labelCells(table);
 
         emptyState.hidden = claims.length > 0;
         table.hidden = claims.length === 0;
@@ -53,13 +54,11 @@
         addCell(row, claim.claimant.firstName + " " + claim.claimant.lastName);
         addCell(row, claim.claimant.studentId);
 
-        const claimStatus = addCell(row, claim.claimStatus);
-        claimStatus.className = "status status-" + claim.claimStatus.toLowerCase();
+        api.showStatus(addCell(row, ""), claim.claimStatus);
 
-        const itemStatus = addCell(row, claim.itemStatus);
-        itemStatus.className = "status status-" + claim.itemStatus.toLowerCase();
+        api.showStatus(addCell(row, ""), claim.itemStatus);
 
-        addCell(row, new Date(claim.createdAt).toLocaleDateString());
+        addCell(row, new Date(claim.createdAt).toLocaleDateString()).className = "cell-date";
 
         const actions = addCell(row, "");
         actions.className = "row-actions";

@@ -14,6 +14,8 @@ The access matrix, NFR-04 and NFR-06 are in [tt-23-results.md](tt-23-results.md)
 
 All tests pass: `dotnet test` runs 540 tests (539 before this ticket, 1 new) with 0 failures.
 
+**Note (2026-12-29):** the pages were restyled in LAQ-84 to LAQ-88, after the checks in this document. The results below are for the pages before that change. The check on the live site after the change is not done yet.
+
 ## NFR-05: search time
 
 **Requirement:** the search returns within 2 seconds for 1,000 found items, with one active user, over 10 searches.

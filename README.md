@@ -154,7 +154,7 @@ Stop with `Ctrl+C` (or `docker compose down`). `docker compose down -v` also del
 
 ## Tests
 
-540 automated tests: unit tests with mocked repositories, and integration tests that run the whole application with a real SQL Server.
+584 automated tests: unit tests with mocked repositories, and integration tests that run the whole application with a real SQL Server.
 
 The integration tests need a SQL Server and their own database. The database name must contain `Test`, because the tests delete data.
 With the `db` container, in PowerShell:

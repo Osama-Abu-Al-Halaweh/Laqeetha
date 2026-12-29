@@ -37,6 +37,7 @@
         });
         list.hidden = result.data.items.length === 0;
         empty.hidden = result.data.items.length > 0;
+        summary.hidden = result.data.items.length === 0; // an empty list shows only its message
     }
 
     // One notification as a list item. Unread ones get a "Mark as read" button.

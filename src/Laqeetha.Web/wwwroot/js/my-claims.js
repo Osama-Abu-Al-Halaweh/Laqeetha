@@ -24,6 +24,7 @@
         claims.forEach(function (claim) {
             tableBody.appendChild(buildRow(claim));
         });
+        api.labelCells(table);
 
         // No claims -> the empty state instead of the table.
         emptyState.hidden = claims.length > 0;
@@ -37,13 +38,11 @@
         addCell(row, claim.itemName);
         addCell(row, claim.proofDetails);
 
-        const claimStatus = addCell(row, claim.claimStatus);
-        claimStatus.className = "status status-" + claim.claimStatus.toLowerCase();
+        api.showStatus(addCell(row, ""), claim.claimStatus);
 
-        const itemStatus = addCell(row, claim.itemStatus);
-        itemStatus.className = "status status-" + claim.itemStatus.toLowerCase();
+        api.showStatus(addCell(row, ""), claim.itemStatus);
 
-        addCell(row, new Date(claim.createdAt).toLocaleDateString());
+        addCell(row, new Date(claim.createdAt).toLocaleDateString()).className = "cell-date";
         return row;
     }
 

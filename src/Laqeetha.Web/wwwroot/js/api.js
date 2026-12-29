@@ -165,6 +165,31 @@ const api = (function () {
         element.textContent = value === null || value === undefined ? "" : String(value);
     }
 
+    // Shows a status (Open, Pending, Reserved, ...) as a colored label: <span class="status status-open">Open</span>.
+    // The text is always there, so nobody has to know the colors. Used by every list and details page.
+    function showStatus(element, status) {
+        element.replaceChildren();
+        if (!status) {
+            return;
+        }
+
+        const label = document.createElement("span");
+        label.className = "status status-" + status.toLowerCase();
+        setText(label, status);
+        element.appendChild(label);
+    }
+
+    // Copies the title of every column to data-label on the cells of that column.
+    // On a phone each row is a card, and site.css shows this title next to the value.
+    function labelCells(table) {
+        const titles = table.querySelectorAll("thead th");
+        table.querySelectorAll("tbody tr").forEach(function (row) {
+            Array.from(row.cells).forEach(function (cell, index) {
+                cell.dataset.label = titles[index].textContent;
+            });
+        });
+    }
+
     return {
         get: function (url) { return send("GET", url); },
         post: function (url, body) { return send("POST", url, body); },
@@ -176,6 +201,8 @@ const api = (function () {
         showErrors: showErrors,
         showMessage: showMessage,
         checkRequired: checkRequired,
-        setText: setText
+        setText: setText,
+        showStatus: showStatus,
+        labelCells: labelCells
     };
 })();
