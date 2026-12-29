@@ -172,6 +172,7 @@ const api = (function () {
         delete: function (url) { return send("DELETE", url); },
         setLoading: setLoading,
         clearErrors: clearErrors,
+        showFieldError: showFieldError,
         showErrors: showErrors,
         showMessage: showMessage,
         checkRequired: checkRequired,

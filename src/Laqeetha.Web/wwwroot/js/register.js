@@ -42,6 +42,13 @@
             return;
         }
 
+        // LAQ-85: the two passwords must be exactly the same (no trim: a space is part of a password).
+        // confirmPassword only catches a typing mistake, so it is not in the request body.
+        if (form.elements.password.value !== form.elements.confirmPassword.value) {
+            api.showFieldError(form, "confirmPassword", "Passwords do not match.");
+            return;
+        }
+
         api.setLoading(form, true);
         const result = await api.post(url, body);
 

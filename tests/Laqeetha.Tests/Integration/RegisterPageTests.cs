@@ -58,6 +58,37 @@ public class RegisterPageTests : IntegrationTestBase
         Assert.Contains("src=\"/js/password-toggle.js", html);
     }
 
+    // LAQ-85: both forms ask for the password twice, with an error place next to the second field.
+    [Theory]
+    [InlineData("student-form")]
+    [InlineData("officer-form")]
+    public async Task BothForms_HaveTheConfirmPasswordField(string formId)
+    {
+        var client = AuthenticationHelper.CreateClient(Factory);
+
+        var html = await client.GetStringAsync(Url);
+
+        // Only the HTML of this form: from its id to its end tag.
+        var form = html.Split($"id=\"{formId}\"")[1].Split("</form>")[0];
+        Assert.Contains("name=\"confirmPassword\"", form);
+        Assert.Contains("data-error-for=\"confirmPassword\"", form);
+        Assert.Contains(">Confirm Password</label>", form);
+        Assert.Equal(2, PasswordToggles.FindIn(form).Count);
+    }
+
+    // LAQ-85: the second password stays in the browser. The script compares it and never puts it in a request.
+    [Fact]
+    public async Task Script_ComparesThePasswords_AndNeverSendsTheSecondOne()
+    {
+        var client = AuthenticationHelper.CreateClient(Factory);
+
+        var script = await client.GetStringAsync("/js/register.js");
+
+        Assert.Contains("form.elements.password.value !== form.elements.confirmPassword.value", script);
+        Assert.Contains("Passwords do not match.", script);
+        Assert.DoesNotContain("confirmPassword:", script);
+    }
+
     [Theory]
     [InlineData("Student", "/FoundItems")]
     [InlineData("SecurityOfficer", "/FoundItems/Manage")]

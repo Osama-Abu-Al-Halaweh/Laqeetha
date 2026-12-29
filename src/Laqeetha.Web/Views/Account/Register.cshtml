@@ -48,6 +48,16 @@
         <span class="field-error" data-error-for="password"></span>
     </div>
 
+    @* LAQ-85: protects the user from a typing mistake. It is compared in register.js and never sent to the API. *@
+    <div class="form-field">
+        <label for="student-confirmPassword">Confirm Password</label>
+        <div class="password-field">
+            <input id="student-confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required />
+            <partial name="_PasswordToggle" />
+        </div>
+        <span class="field-error" data-error-for="confirmPassword"></span>
+    </div>
+
     <button type="submit" class="btn">Create account</button>
 </form>
 
@@ -86,6 +96,15 @@
             <partial name="_PasswordToggle" />
         </div>
         <span class="field-error" data-error-for="password"></span>
+    </div>
+
+    <div class="form-field">
+        <label for="officer-confirmPassword">Confirm Password</label>
+        <div class="password-field">
+            <input id="officer-confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required />
+            <partial name="_PasswordToggle" />
+        </div>
+        <span class="field-error" data-error-for="confirmPassword"></span>
     </div>
 
     <button type="submit" class="btn">Create account</button>
