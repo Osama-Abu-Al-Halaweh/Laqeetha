@@ -32,6 +32,19 @@ public class LoginPageTests : IntegrationTestBase
         Assert.Contains("src=\"/js/login.js", html);
     }
 
+    // LAQ-84: the password is hidden when the page opens, and the eye button can show it.
+    [Fact]
+    public async Task PasswordField_HasTheShowPasswordButton()
+    {
+        var client = AuthenticationHelper.CreateClient(Factory);
+
+        var html = await client.GetStringAsync("/Account/Login");
+
+        Assert.Contains("type=\"password\" autocomplete=\"current-password\"", html);
+        Assert.Single(PasswordToggles.FindIn(html));
+        Assert.Contains("src=\"/js/password-toggle.js", html);
+    }
+
     [Theory]
     [InlineData("Student", "/FoundItems")]
     [InlineData("SecurityOfficer", "/FoundItems/Manage")]

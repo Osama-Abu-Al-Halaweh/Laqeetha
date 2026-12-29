@@ -16,7 +16,10 @@
 
     <div class="form-field">
         <label for="login-password">Password</label>
-        <input id="login-password" name="password" type="password" required />
+        <div class="password-field">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            <partial name="_PasswordToggle" />
+        </div>
         <span class="field-error" data-error-for="password"></span>
     </div>
 
@@ -26,5 +29,6 @@
 <p>No account yet? <a href="/Account/Register">Register</a></p>
 
 @section Scripts {
+    <script src="~/js/password-toggle.js" asp-append-version="true"></script>
     <script src="~/js/login.js" asp-append-version="true"></script>
 }
