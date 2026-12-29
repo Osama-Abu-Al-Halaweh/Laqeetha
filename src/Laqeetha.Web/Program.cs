@@ -67,7 +67,8 @@ builder.Services.AddIdentity<User, AppRole>(options =>
         PasswordPolicyValidator.ConfigureOptions(options.Password);
     })
     .AddEntityFrameworkStores<LaqeethaDbContext>()
-    .AddPasswordValidator<PasswordPolicyValidator>();
+    .AddPasswordValidator<PasswordPolicyValidator>()
+    .AddClaimsPrincipalFactory<UserClaimsFactory>();   // the name and number for the user menu
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

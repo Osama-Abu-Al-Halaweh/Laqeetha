@@ -39,16 +39,18 @@
                     <a href="/Claims/Review">Claims Review</a>
                 }
 
-                @if (isAuthenticated)
-                {
-                    <button type="button" class="nav-button" id="logout-button">Logout</button>
-                }
-                else
+                @if (!isAuthenticated)
                 {
                     <a href="/Account/Login">Login</a>
                     <a href="/Account/Register">Register</a>
                 }
             </nav>
+
+            @if (isAuthenticated)
+            {
+                @* The initials circle: the user's own data and the Logout button. *@
+                <partial name="_UserMenu" />
+            }
         </div>
     </header>
 
@@ -64,6 +66,7 @@
 
     @* Shared Fetch helper used by every page script. *@
     <script src="~/js/api.js" asp-append-version="true"></script>
+    <script src="~/js/menu.js" asp-append-version="true"></script>
     <script src="~/js/logout.js" asp-append-version="true"></script>
     @if (isStudent)
     {
