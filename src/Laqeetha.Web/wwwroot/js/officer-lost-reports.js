@@ -71,7 +71,7 @@
         setDetail("createdAt", new Date(report.createdAt).toLocaleString());
 
         details.hidden = false;
-        details.scrollIntoView({ behavior: "smooth" });
+        details.scrollIntoView(); // site.css makes it smooth, but not for users who asked for less motion
     }
 
     function setDetail(name, value) {

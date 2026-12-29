@@ -1,134 +1,297 @@
-/* Base styles for Laqeetha */
+/* Styles of Laqeetha. Plain CSS, mobile first: the rules are for a phone, and two breakpoints
+   add the changes for wider screens: 720px (tablet) and 900px (computer).
+   Sections: 1 Variables, 2 Base, 3 Page layout, 4 Header and menus, 5 Buttons, 6 Cards, 7 Forms,
+   8 Messages, 9 Home and account pages, 10 Lists, 11 Details, 12 Notifications. */
+
+/* ---------- 1 Variables ---------- */
+
+:root {
+    /* Colors */
+    --color-primary: #1d4e89;
+    --color-primary-dark: #163b68;
+    --color-primary-soft: #e8f0f8;
+    --color-text: #1f2933;
+    --color-muted: #52606d;
+    --color-border: #d9e2ec;
+    --color-field-border: #7b8794;
+    --color-page: #f5f7fa;
+    --color-surface: #ffffff;
+    --color-danger: #ba2525;
+    --color-danger-dark: #8a1c1c;
+    --color-danger-soft: #ffe3e3;
+    --color-success: #0e5814;
+    --color-success-soft: #e3f9e5;
+    --color-warning: #8d5b00;
+    --color-accent: #f0b429;
+
+    /* Spacing: only these seven sizes are used */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(31, 41, 51, 0.12);
+    --shadow-panel: 0 4px 16px rgba(31, 41, 51, 0.2);
+
+    /* The smallest height of a field or button that is easy to touch */
+    --touch-size: 44px;
+}
+
+/* ---------- 2 Base ---------- */
 
 * {
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
+/* The scripts show and hide forms, tables and messages with the hidden attribute.
+   Without !important, a rule such as "display: flex" would show a hidden element. */
+[hidden] {
+    display: none !important;
 }
 
 body {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
-    color: #1f2933;
-    background-color: #f5f7fa;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-page);
+    color: var(--color-text);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
 }
 
-.container {
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 16px;
+h1,
+h2 {
+    margin: 0 0 var(--space-12);
+    color: var(--color-primary);
+    line-height: 1.25;
 }
 
-.site-header {
-    background-color: #1d4e89;
-    color: #ffffff;
-    padding: 12px 0;
+h1 {
+    font-size: 1.75rem;
 }
 
-.site-header .brand {
-    color: #ffffff;
-    font-size: 1.5rem;
-    font-weight: bold;
-    text-decoration: none;
-    margin-right: 12px;
+h2 {
+    font-size: 1.25rem;
 }
 
-.site-header .tagline {
-    opacity: 0.85;
+p {
+    margin: 0 0 var(--space-16);
 }
 
-/* Header: brand on the left, navigation on the right */
-.header-row {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+a {
+    color: var(--color-primary);
 }
 
-.site-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
+/* Everything that has the keyboard focus gets a clear outline. */
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
-/* On a narrow screen the links go below the name and the initials circle. */
-@media (max-width: 899px) {
-    .site-nav {
-        order: 1;
+/* Smooth scrolling only for users who did not ask their system for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
     }
 }
 
-.site-nav a {
-    color: #ffffff;
+/* Text for screen readers only */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- 3 Page layout ---------- */
+
+.container {
+    width: 100%;
+    max-width: 1152px; /* 1120px of content and 16px on each side */
+    margin: 0 auto;
+    padding: 0 var(--space-16);
+}
+
+main.container {
+    flex: 1;
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-48);
+}
+
+.site-footer {
+    padding: var(--space-16) 0;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- 4 Header and menus ---------- */
+
+.site-header {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+/* Always one line: the name on the left, the menus on the right */
+.header-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 64px;
+}
+
+.brand-block {
+    margin-right: auto;
+    white-space: nowrap;
+}
+
+.brand {
+    color: var(--color-surface);
+    font-size: 1.5rem;
+    font-weight: 700;
     text-decoration: none;
-    padding: 6px 10px;
-    border-radius: 4px;
-    font: inherit;
 }
 
-.site-nav a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+/* A phone has no room for it. */
+.tagline {
+    display: none;
+    margin-left: var(--space-8);
 }
 
-/* A panel that opens with a button (menu.js): it is shown when the button before it has aria-expanded="true". */
+.site-header :focus-visible {
+    outline-color: var(--color-surface);
+}
+
+.menu-panel :focus-visible {
+    outline-color: var(--color-primary);
+}
+
+/* A panel that opens with a button (menu.js): it is shown when the button before it has aria-expanded="true".
+   Its place is measured from .header-row and not from the button, so it is always inside the screen. */
 .menu-panel {
     display: none;
+    position: absolute;
+    top: 100%;
+    right: var(--space-16);
+    z-index: 10;
+    width: 300px;
+    max-width: calc(100% - 32px);
+    padding: var(--space-16);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-panel);
+    overflow-wrap: anywhere;
 }
 
 [aria-expanded="true"] + .menu-panel {
     display: block;
 }
 
+/* The menu button of the navigation links */
+.nav-toggle {
+    position: relative;
+    width: var(--touch-size);
+    height: var(--touch-size);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-surface);
+    cursor: pointer;
+}
+
+.nav-toggle:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.nav-toggle svg {
+    display: block;
+    margin: 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* The sign on the menu button that there are unread notifications (unread-counter.js) */
+.unread-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+.site-nav {
+    padding: var(--space-8);
+}
+
+.site-nav a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: var(--touch-size);
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    background-color: var(--color-page);
+}
+
+/* The page that is open now */
+.site-nav a[aria-current="page"] {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* Unread notifications counter */
+.badge {
+    min-width: 24px;
+    padding: 0 var(--space-8);
+    border-radius: 12px;
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
 /* User menu: the initials circle and its panel (_UserMenu.cshtml) */
 .user-button {
-    width: 44px;
-    height: 44px;
+    display: block;
+    width: var(--touch-size);
+    height: var(--touch-size);
     padding: 0;
-    border: 2px solid #ffffff;
+    border: none;
     border-radius: 50%;
-    background-color: #ffffff;
-    color: #1d4e89;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
 .user-button:hover {
-    background-color: #d9e2ec;
-}
-
-.user-button:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
-}
-
-/* The place is measured from .header-row and not from the circle, so the panel is always inside the screen. */
-.user-panel {
-    position: absolute;
-    top: 100%;
-    right: 16px;
-    z-index: 10;
-    width: 300px;
-    max-width: calc(100% - 32px);
-    margin-top: 8px;
-    padding: 16px;
-    border: 1px solid #d9e2ec;
-    border-radius: 6px;
-    background-color: #ffffff;
-    color: #1f2933;
-    box-shadow: 0 4px 16px rgba(31, 41, 51, 0.2);
-    overflow-wrap: anywhere;
+    background-color: var(--color-primary-soft);
 }
 
 .user-panel p {
@@ -142,98 +305,244 @@ body {
 
 .user-role,
 .user-label {
-    color: #52606d;
+    color: var(--color-muted);
     font-size: 0.9rem;
-}
-
-.user-panel .user-detail {
-    margin-top: 8px;
 }
 
 .user-label {
     display: block;
 }
 
+.user-panel .user-detail {
+    margin-top: var(--space-8);
+}
+
 .user-panel .btn {
-    margin-top: 16px;
+    width: 100%;
+    margin-top: var(--space-16);
 }
 
-/* Unread notifications counter (placeholder until the notifications story) */
-.badge {
-    display: inline-block;
-    min-width: 20px;
-    padding: 0 6px;
-    border-radius: 10px;
-    background-color: #f0b429;
-    color: #1f2933;
-    font-size: 0.8rem;
+@media (min-width: 720px) {
+    .tagline {
+        display: inline;
+    }
+}
+
+/* From 900px there is room for the links: they are in the header, without the menu button. */
+@media (min-width: 900px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .site-nav.menu-panel {
+        display: flex;
+        position: static;
+        width: auto;
+        max-width: none;
+        padding: 0;
+        border: none;
+        background: none;
+        box-shadow: none;
+        white-space: nowrap;
+    }
+
+    .site-nav a {
+        color: var(--color-surface);
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+        background-color: var(--color-primary-dark);
+        color: var(--color-surface);
+    }
+
+    .site-nav :focus-visible {
+        outline-color: var(--color-surface);
+    }
+}
+
+/* ---------- 5 Buttons ---------- */
+
+/* Used by <button> and by links that look like a button */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-size);
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font: inherit;
+    font-weight: 600;
     text-align: center;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-main.container {
-    flex: 1;
-    padding-top: 24px;
-    padding-bottom: 24px;
+.btn:hover {
+    background-color: var(--color-primary-dark);
 }
 
-h1 {
-    margin-top: 0;
-    color: #1d4e89;
+.btn-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
 }
 
-a {
-    color: #1d4e89;
+.btn-secondary:hover {
+    background-color: var(--color-primary-soft);
 }
 
-.site-footer {
-    border-top: 1px solid #d9e2ec;
-    background-color: #ffffff;
-    color: #52606d;
+.btn-danger {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger);
+}
+
+.btn-danger:hover {
+    background-color: var(--color-danger-dark);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Buttons next to each other. They go to a new line when there is no room. */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+}
+
+/* Smaller buttons in a list. On a phone they keep the full height, because they are touched. */
+.btn-small {
+    padding: var(--space-4) var(--space-12);
     font-size: 0.9rem;
-    padding: 12px 0;
 }
 
-/* Cards and forms */
+@media (min-width: 720px) {
+    .btn-small {
+        min-height: 36px;
+    }
+}
+
+/* ---------- 6 Cards ---------- */
+
 .card {
-    background-color: #ffffff;
-    border: 1px solid #d9e2ec;
-    border-radius: 6px;
-    padding: 20px;
+    padding: var(--space-16);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+/* A card with one form or one message, in the middle of the page */
+.form-card,
+.account-card {
+    margin: 0 auto;
+}
+
+.form-card {
+    max-width: 640px;
+}
+
+.account-card {
     max-width: 480px;
 }
 
+.account-card.wide {
+    max-width: 560px;
+}
+
+.form-card > :last-child,
+.account-card > :last-child {
+    margin-bottom: 0;
+}
+
+@media (min-width: 720px) {
+    .card {
+        padding: var(--space-24);
+    }
+
+    .form-card,
+    .account-card {
+        padding: var(--space-32);
+    }
+}
+
+/* ---------- 7 Forms ---------- */
+
 .form-field {
-    margin-bottom: 14px;
+    min-width: 0;
+    margin-bottom: var(--space-16);
 }
 
 .form-field label {
     display: block;
+    margin-bottom: var(--space-4);
     font-weight: 600;
-    margin-bottom: 4px;
 }
 
 .form-field input,
 .form-field select,
 .form-field textarea {
     width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #9aa5b1;
-    border-radius: 4px;
-    font: inherit;
+    min-height: var(--touch-size);
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit; /* 16px: with a smaller text, an iPhone zooms in on the field */
 }
 
-.form-field input.input-invalid,
-.form-field select.input-invalid,
-.form-field textarea.input-invalid {
-    border-color: #ba2525;
+.form-field textarea {
+    display: block;
+    resize: vertical;
+}
+
+.form-field ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+.form-field input:disabled,
+.form-field textarea:disabled {
+    background-color: var(--color-page);
+}
+
+.form-field .input-invalid {
+    border-color: var(--color-danger);
     background-color: #fff5f5;
 }
 
 .field-error {
     display: block;
-    color: #ba2525;
+    margin-top: var(--space-4);
+    color: var(--color-danger);
     font-size: 0.9rem;
-    margin-top: 4px;
+}
+
+/* Help text under a label (for example the Found Item description rule) */
+.field-hint {
+    margin: 0 0 var(--space-8);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+/* The link under a form that goes back to the list */
+.form-back {
+    margin-top: var(--space-24);
+}
+
+/* Two short fields: one below the other on a phone, on one line on a wider screen */
+@media (min-width: 720px) {
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 var(--space-16);
+    }
 }
 
 /* Password field with the eye button (_PasswordToggle.cshtml, password-toggle.js) */
@@ -242,26 +551,26 @@ a {
 }
 
 .form-field .password-field input {
-    padding-right: 48px;
+    display: block;
+    padding-right: var(--space-48);
 }
 
 .password-toggle {
     position: absolute;
     top: 0;
     right: 0;
-    width: 44px;
+    width: var(--touch-size);
     height: 100%;
     padding: 0;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius);
     background: none;
-    color: #52606d;
+    color: var(--color-muted);
     cursor: pointer;
 }
 
 .password-toggle:focus-visible {
-    outline: 2px solid #1d4e89;
-    outline-offset: -2px;
+    outline-offset: -3px;
 }
 
 .password-toggle svg {
@@ -287,88 +596,176 @@ input::-ms-reveal {
     display: none;
 }
 
-.form-message {
-    padding: 10px 12px;
-    border-radius: 4px;
-}
-
-.form-message.error {
-    background-color: #ffe3e3;
-    color: #8a1c1c;
-}
-
-.form-message.success {
-    background-color: #e3f9e5;
-    color: #0e5814;
-}
-
-.btn {
-    display: inline-block;
-    background-color: #1d4e89;
-    color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    padding: 9px 18px;
-    font: inherit;
-    cursor: pointer;
-}
-
-.btn:disabled {
-    opacity: 0.6;
-    cursor: default;
-}
-
+/* Student / Security Officer: two radio buttons that look like one control with two parts.
+   The radio circles are invisible but still there, so the keyboard and screen readers work as usual. */
 .role-choice {
     display: flex;
-    gap: 16px;
-    margin-bottom: 16px;
-    border: none;
+    min-width: 0;
+    margin: 0 0 var(--space-24);
     padding: 0;
+    border: none;
+}
+
+.role-choice legend {
+    margin-bottom: var(--space-4);
+    padding: 0;
+    font-weight: 600;
 }
 
 .role-choice label {
-    font-weight: normal;
+    position: relative;
+    flex: 1;
+    cursor: pointer;
 }
 
-/* Tables of records (for example My Lost Reports) */
+.role-choice input {
+    position: absolute;
+    opacity: 0;
+}
+
+.role-choice span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: var(--touch-size);
+    padding: var(--space-8);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.role-choice label:first-of-type span {
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.role-choice label:last-of-type span {
+    border-left: none;
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.role-choice input:checked + span {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-weight: 600;
+}
+
+.role-choice input:focus-visible + span {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Filters above a list */
+.filter-form {
+    margin-bottom: var(--space-24);
+    padding: var(--space-16);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 var(--space-16);
+}
+
+/* ---------- 8 Messages ---------- */
+
+/* The general message of a form or page (api.showMessage) */
+.form-message {
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius);
+}
+
+.form-message.error {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger-dark);
+}
+
+.form-message.success {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.empty-state {
+    padding: var(--space-24);
+    border: 1px dashed var(--color-field-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    text-align: center;
+}
+
+/* ---------- 9 Home and account pages ---------- */
+
+.intro {
+    max-width: 720px;
+    margin-bottom: var(--space-32);
+}
+
+.intro p {
+    font-size: 1.1rem;
+}
+
+.role-cards {
+    display: grid;
+    gap: var(--space-16);
+}
+
+.role-cards ul {
+    margin: 0;
+    padding-left: var(--space-24);
+}
+
+.role-cards li + li {
+    margin-top: var(--space-8);
+}
+
+.account-card h1 {
+    margin-bottom: var(--space-24);
+}
+
+.account-card .btn {
+    width: 100%;
+}
+
+.account-switch {
+    margin-top: var(--space-24);
+    text-align: center;
+}
+
+@media (min-width: 720px) {
+    .intro {
+        margin-top: var(--space-24);
+    }
+
+    .role-cards {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-24);
+    }
+}
+
+/* ---------- 10 Lists ---------- */
+
 .data-table {
     width: 100%;
+    border: 1px solid var(--color-border);
     border-collapse: collapse;
-    background-color: #ffffff;
-    border: 1px solid #d9e2ec;
+    background-color: var(--color-surface);
 }
 
 .data-table th,
 .data-table td {
+    padding: var(--space-8) var(--space-12);
+    border-bottom: 1px solid var(--color-border);
     text-align: left;
-    padding: 8px 10px;
-    border-bottom: 1px solid #d9e2ec;
     vertical-align: top;
 }
 
 .data-table th {
-    background-color: #f0f4f8;
-}
-
-.empty-state {
-    padding: 16px;
-    background-color: #ffffff;
-    border: 1px dashed #9aa5b1;
-    border-radius: 6px;
-    color: #52606d;
-}
-
-/* Status labels */
-.status {
-    font-weight: 600;
-}
-
-.status-open {
-    color: #0e5814;
-}
-
-.status-resolved {
-    color: #52606d;
+    background-color: var(--color-primary-soft);
 }
 
 /* Buttons inside a table row (Edit, Delete, ...) */
@@ -376,31 +773,48 @@ input::-ms-reveal {
     white-space: nowrap;
 }
 
-.btn-small {
-    padding: 4px 10px;
-    font-size: 0.9rem;
-    text-decoration: none;
-    margin-right: 4px;
+.row-actions .btn {
+    margin-right: var(--space-4);
 }
 
-.btn-danger {
-    background-color: #ba2525;
+/* Status labels */
+.status {
+    font-weight: 600;
 }
 
-.btn-secondary {
-    background-color: #52606d;
+.status-open,
+.status-available,
+.status-approved {
+    color: var(--color-success);
 }
 
-/* Read-only details panel (label on the left, value on the right) */
+.status-reserved,
+.status-pending {
+    color: var(--color-warning);
+}
+
+.status-rejected {
+    color: var(--color-danger);
+}
+
+.status-resolved,
+.status-returned,
+.status-closed {
+    color: var(--color-muted);
+}
+
+/* ---------- 11 Details ---------- */
+
 .details-card {
-    margin-top: 20px;
     max-width: 640px;
+    margin-top: var(--space-24);
 }
 
+/* The label on the left, the value on the right */
 .details-list {
     display: grid;
     grid-template-columns: 140px 1fr;
-    gap: 6px 12px;
+    gap: var(--space-8) var(--space-12);
     margin: 0;
 }
 
@@ -413,86 +827,37 @@ input::-ms-reveal {
     white-space: pre-wrap;
 }
 
-/* Help text under a label (for example the Found Item description rule) */
-.field-hint {
-    margin: 0 0 6px;
-    color: #52606d;
-    font-size: 0.9rem;
-}
+/* ---------- 12 Notifications ---------- */
 
-/* Filters above a list (Found Items Management) */
-.filter-form {
-    background-color: #ffffff;
-    border: 1px solid #d9e2ec;
-    border-radius: 6px;
-    padding: 16px;
-    margin-bottom: 16px;
-}
-
-.filter-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0 12px;
-}
-
-.status-available {
-    color: #0e5814;
-}
-
-.status-reserved {
-    color: #8d5b00;
-}
-
-.status-returned {
-    color: #52606d;
-}
-
-/* Claim statuses (My Claims, Claims Review) */
-.status-pending {
-    color: #8d5b00;
-}
-
-.status-approved {
-    color: #0e5814;
-}
-
-.status-rejected {
-    color: #ba2525;
-}
-
-.status-closed {
-    color: #52606d;
-}
-
-/* Notifications page (PG-09): unread ones are highlighted, read ones stay in the list */
+/* Unread ones are highlighted, read ones stay in the list */
 .notification-list {
-    list-style: none;
-    padding: 0;
     max-width: 640px;
+    padding: 0;
+    list-style: none;
 }
 
 .notification {
-    background-color: #ffffff;
-    border: 1px solid #d9e2ec;
-    border-radius: 6px;
-    padding: 12px 16px;
-    margin-bottom: 12px;
+    margin-bottom: var(--space-12);
+    padding: var(--space-16);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
 }
 
 .notification h2 {
+    margin-bottom: var(--space-4);
     font-size: 1.05rem;
-    margin: 0 0 6px;
 }
 
 .notification-unread {
-    border-left: 4px solid #f0b429;
+    border-left: 4px solid var(--color-accent);
 }
 
-.notification-read {
-    color: #52606d;
+.notification-read,
+.notification-details {
+    color: var(--color-muted);
 }
 
 .notification-details {
     font-size: 0.9rem;
-    color: #52606d;
 }

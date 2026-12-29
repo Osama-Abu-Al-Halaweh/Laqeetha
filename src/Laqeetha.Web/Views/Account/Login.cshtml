@@ -2,31 +2,33 @@
     ViewData["Title"] = "Log in";
 }
 
-<h1>Log in</h1>
+<div class="card account-card">
+    <h1>Log in</h1>
 
-@* novalidate: the page shows its own messages next to the fields. *@
-<form id="login-form" class="card" novalidate>
-    <p data-form-message hidden></p>
+    @* novalidate: the page shows its own messages next to the fields. *@
+    <form id="login-form" novalidate>
+        <p data-form-message hidden></p>
 
-    <div class="form-field">
-        <label for="login-email">Email</label>
-        <input id="login-email" name="email" type="email" required />
-        <span class="field-error" data-error-for="email"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="login-password">Password</label>
-        <div class="password-field">
-            <input id="login-password" name="password" type="password" autocomplete="current-password" required />
-            <partial name="_PasswordToggle" />
+        <div class="form-field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" required />
+            <span class="field-error" data-error-for="email"></span>
         </div>
-        <span class="field-error" data-error-for="password"></span>
-    </div>
 
-    <button type="submit" class="btn">Log in</button>
-</form>
+        <div class="form-field">
+            <label for="login-password">Password</label>
+            <div class="password-field">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+                <partial name="_PasswordToggle" />
+            </div>
+            <span class="field-error" data-error-for="password"></span>
+        </div>
 
-<p>No account yet? <a href="/Account/Register">Register</a></p>
+        <button type="submit" class="btn">Log in</button>
+    </form>
+
+    <p class="account-switch">No account yet? <a href="/Account/Register">Register</a></p>
+</div>
 
 @section Scripts {
     <script src="~/js/password-toggle.js" asp-append-version="true"></script>
