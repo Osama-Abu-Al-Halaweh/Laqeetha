@@ -73,12 +73,13 @@ To use another Employee Number, add `--env-var "employeeNumber=EMP1002"`.
 
 The endpoint folders are the reference. After a walkthrough you can also send their requests one by one: log in first with EP-03, and the variables already hold real IDs.
 
-## 5. Publish the documentation
+## 5. Published documentation
 
-1. In Postman, open the collection → **View complete documentation** → **Publish**.
-2. Choose the environment **Laqeetha (local)** or a new one with the public address.
-3. Check the preview: no password, no personal email and no private address may appear.
-4. **Publish**, then copy the public link.
+The documentation is public and opens without a Postman account:
+
+https://www.postman.com/osama-halaweh-0-4501950/osama-abu-al-halaweh-s-workspace/documentation/61117330-3cb81c03-3dab-4d33-b462-4bd46b9df7ec
+
+It is the collection of this folder, imported into a public Postman workspace. Everything in that workspace is public, so never save a password, a personal email or a private address there.
 
 After a change in the collection: **Export** it (Collection v2.1) over the file in `docs/api` and open a Pull Request.
 Before the export, clear the values of the collection variables, so no value from your own runs enters the repository.
