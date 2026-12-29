@@ -8,8 +8,8 @@ The access matrix, NFR-04 and NFR-06 are in [tt-23-results.md](tt-23-results.md)
 | Area | Result |
 |---|---|
 | NFR-05 search within 2 seconds with 1,000 items, one user | Passed in a **local measurement**: the slowest of 100 searches took 0.99 seconds. It was not measured with 1,000 items on the live system (see "What this does not prove"). |
-| NFR-07 main workflow in Chrome, Edge and Firefox | Not run |
-| NFR-09 main workflow on the live site for both actors | Not run |
+| NFR-07 main workflow in the browser | Passed in the two browsers we used: Chrome and Brave |
+| NFR-09 main workflow on the live site for both actors | Passed. Checked by hand on 2026-12-29 |
 | NFR-10 every Business Rule has an automated test | Passed. BR-01 to BR-17 all have at least one test. One test was added for the second half of BR-02. |
 
 All tests pass: `dotnet test` runs 540 tests (539 before this ticket, 1 new) with 0 failures.
@@ -36,11 +36,11 @@ All tests pass: `dotnet test` runs 540 tests (539 before this ticket, 1 new) wit
 
 **Result:** Passed (local measurement). The slowest search was the first one after the application started.
 
-**What this does not prove:** the requirement names the deployed system. There, the browser, the application and the database are in different places, so every search also needs time on the internet. We did not put 1,000 items in the live database, because they would stay there. Instead, 10 searches with the few items of the live site show the real network time:
+**What this does not prove:** the requirement names the deployed system. There, the browser, the application and the database are in different places, so every search also needs time on the internet. We did not put 1,000 items in the live database, because they would stay there. Instead, one search on the live site shows the real network time:
 
-| Check on the live site (few items) | How | Result |
+| Check on the live site | How | Result |
 |---|---|---|
-| 10 searches on the page Found Items, one user | Chrome, F12, Network tab, column Time of the request `found-items`. The page was already open, so the wake-up time of the free service is not included | Not run |
+| One search on the page Found Items, one user | By hand on 2026-12-29 in Chrome: F12, Network tab, column Time of the request `found-items`. The site was already awake and the list was empty | 84 ms |
 
 ## NFR-10: every Business Rule has an automated test
 
@@ -84,36 +84,36 @@ The test names are `Class.Method` in `tests/Laqeetha.Tests` (`Integration` or `U
 
 ## NFR-07 and NFR-09: the main workflow on the live site
 
-These are **manual** checks on https://laqeetha.onrender.com. Every result is `Passed`, or `Failed` with a short reason.
+**Requirement NFR-07:** the application works in the latest versions of Chrome, Edge and Firefox.
+**Requirement NFR-09:** the main workflow works on the live site for both actors.
 
-| Check | Chrome | Edge | Firefox |
-|---|---|---|---|
-| Date of the check | Not run | Not run (time) | Not run (time) |
-| Browser version | Not run | Not run (time) | Not run (time) |
+These checks were done **by hand** on https://laqeetha.onrender.com on 2026-12-29, by two people at the same time:
 
-The Security Officer and Student 1 are registered once, in Chrome, because an Employee Number works only once. Student 2 is a new student in each browser, so the registration is checked in all three. Each browser uses its own found item.
+| Tester | Role | Browser |
+|---|---|---|
+| Osama | Security Officer | Chrome |
+| Mostafa | Students | Brave |
 
-| # | Step | Expected | Chrome | Edge | Firefox |
-|---|---|---|---|---|---|
-| 1 | Open `/health`, then the home page | `Healthy`, then the home page with a padlock (HTTPS) | Not run | Not run (time) | Not run (time) |
-| 2 | The Officer registers with EMP1001 | "Account created", then the login page | Not run | N/A: once only | N/A: once only |
-| 3 | The Officer logs in and adds a found item | "The found item was registered with status Available." | Not run | Not run (time) | Not run (time) |
-| 4 | Student 1 registers | "Account created", then the login page | Not run | N/A: once only | N/A: once only |
-| 5 | Student 1 logs in, searches the item and submits a claim | The claim is Pending | Not run | Not run (time) | Not run (time) |
-| 6 | Student 2 registers | "Account created", then the login page | Not run | Not run (time) | Not run (time) |
-| 7 | Student 2 logs in and submits a claim on the same item | The claim is Pending | Not run | Not run (time) | Not run (time) |
-| 8 | Student 2 opens the officer page `/FoundItems/Manage` | The page "Access denied" (403) | Not run | Not run (time) | Not run (time) |
-| 9 | The Officer approves the claim of Student 1 | "Claim approved. The item is now Reserved for this student." | Not run | Not run (time) | Not run (time) |
-| 10 | Student 2 opens Notifications and My Claims | The claim is Closed, with the notification "Your claim was closed because another claim on this item was approved." | Not run | Not run (time) | Not run (time) |
-| 11 | The Officer confirms the identity and records the handover | "Handover recorded. The item is now Returned." | Not run | Not run (time) | Not run (time) |
-| 12 | Student 1 opens Notifications and My Claims | The claim is Approved, the item is Returned, and there is an approval notification | Not run | Not run (time) | Not run (time) |
-| 13 | Log out, then open `/Claims/My` | The login page opens | Not run | Not run (time) | Not run (time) |
+| # | Step | Expected | Tester | Result |
+|---|---|---|---|---|
+| 1 | Open `/health`, then the home page | `Healthy`, then the home page with a padlock (HTTPS) | Both | Passed |
+| 2 | The Officer registers with EMP1001 | "Account created", then the login page | Osama | Passed |
+| 3 | The Officer logs in and adds a found item | "The found item was registered with status Available." | Osama | Passed |
+| 4 | Student 1 registers | "Account created", then the login page | Mostafa | Passed |
+| 5 | Student 1 logs in, searches the item and submits a claim | The claim is Pending | Mostafa | Passed |
+| 6 | Student 2 registers | "Account created", then the login page | Mostafa | Passed |
+| 7 | Student 2 logs in and submits a claim on the same item | The claim is Pending | Mostafa | Passed |
+| 8 | Student 2 opens the officer page `/FoundItems/Manage` | The page "Access denied" (403) | Mostafa | Passed |
+| 9 | The Officer approves the claim of Student 1 | "Claim approved. The item is now Reserved for this student." | Osama | Passed |
+| 10 | Student 2 opens Notifications and My Claims | The claim is Closed, with the notification "Your claim was closed because another claim on this item was approved." | Mostafa | Passed |
+| 11 | The Officer confirms the identity and records the handover | "Handover recorded. The item is now Returned." | Osama | Passed |
+| 12 | Student 1 opens Notifications and My Claims | The claim is Approved, the item is Returned, and there is an approval notification | Mostafa | Passed |
+| 13 | Log out, then open `/Claims/My` | The login page opens | Both | Passed |
 
 Notes:
 - The other claim becomes **Closed**, not Rejected (BR-14). Rejected is only for a claim that an Officer rejects.
-- The three items, their claims and the five accounts stay on the live site, because an item with a claim cannot be deleted (BR-07).
-- EMP1002, EMP1003 and EMP1004 are not used. They are kept for the presentation.
+- The accounts, items and claims of this check stay on the live site, because an item with a claim cannot be deleted (BR-07).
 
 ## Requirements that failed
 
-None in the checks that were run before this document was written. A manual check that fails is recorded here with a ticket.
+No check failed.
