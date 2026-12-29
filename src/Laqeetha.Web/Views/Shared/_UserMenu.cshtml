@@ -1,0 +1,41 @@
+@using System.Security.Claims
+@using Laqeetha.Web.Business.Services
+@using Laqeetha.Web.Domain.Entities
+@* The account menu of a logged-in user (LAQ-86). Everything comes from the login cookie, never from the database.
+   A cookie from before LAQ-86 has no name and no number: those rows are left out. menu.js opens and closes the panel. *@
+@{
+    var firstName = User.FindFirstValue(UserClaimsFactory.FirstName);
+    var lastName = User.FindFirstValue(UserClaimsFactory.LastName);
+    var email = User.FindFirstValue(ClaimTypes.Email);
+    var studentId = User.FindFirstValue(UserClaimsFactory.StudentId);
+    var employeeNumber = User.FindFirstValue(UserClaimsFactory.EmployeeNumber);
+
+    var fullName = $"{firstName} {lastName}".Trim();
+    var role = User.IsInRole(AppRole.SecurityOfficer) ? "Security Officer" : "Student";
+}
+<div class="user-menu">
+    <button type="button" class="user-button" data-menu-button
+            aria-label="Account menu" aria-expanded="false" aria-controls="account-panel">
+        <span dir="auto">@UserInitials.From(firstName, lastName, email)</span>
+    </button>
+    <div class="menu-panel user-panel" id="account-panel">
+        @if (fullName != "")
+        {
+            <p class="user-name"><span dir="auto">@fullName</span></p>
+        }
+        <p class="user-role">@role</p>
+        @if (email != null)
+        {
+            <p class="user-detail"><span class="user-label">Email</span> @email</p>
+        }
+        @if (studentId != null)
+        {
+            <p class="user-detail"><span class="user-label">Student ID</span> @studentId</p>
+        }
+        @if (employeeNumber != null)
+        {
+            <p class="user-detail"><span class="user-label">Employee Number</span> @employeeNumber</p>
+        }
+        <button type="button" class="btn" id="logout-button">Logout</button>
+    </div>
+</div>

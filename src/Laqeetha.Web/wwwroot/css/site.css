@@ -47,6 +47,7 @@ body {
 
 /* Header: brand on the left, navigation on the right */
 .header-row {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -61,8 +62,14 @@ body {
     gap: 4px;
 }
 
-.site-nav a,
-.nav-button {
+/* On a narrow screen the links go below the name and the initials circle. */
+@media (max-width: 899px) {
+    .site-nav {
+        order: 1;
+    }
+}
+
+.site-nav a {
     color: #ffffff;
     text-decoration: none;
     padding: 6px 10px;
@@ -70,15 +77,85 @@ body {
     font: inherit;
 }
 
-.site-nav a:hover,
-.nav-button:hover {
+.site-nav a:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
 
-.nav-button {
-    background: none;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+/* A panel that opens with a button (menu.js): it is shown when the button before it has aria-expanded="true". */
+.menu-panel {
+    display: none;
+}
+
+[aria-expanded="true"] + .menu-panel {
+    display: block;
+}
+
+/* User menu: the initials circle and its panel (_UserMenu.cshtml) */
+.user-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #1d4e89;
+    font: inherit;
+    font-weight: 700;
     cursor: pointer;
+}
+
+.user-button:hover {
+    background-color: #d9e2ec;
+}
+
+.user-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* The place is measured from .header-row and not from the circle, so the panel is always inside the screen. */
+.user-panel {
+    position: absolute;
+    top: 100%;
+    right: 16px;
+    z-index: 10;
+    width: 300px;
+    max-width: calc(100% - 32px);
+    margin-top: 8px;
+    padding: 16px;
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1f2933;
+    box-shadow: 0 4px 16px rgba(31, 41, 51, 0.2);
+    overflow-wrap: anywhere;
+}
+
+.user-panel p {
+    margin: 0;
+}
+
+.user-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.user-role,
+.user-label {
+    color: #52606d;
+    font-size: 0.9rem;
+}
+
+.user-panel .user-detail {
+    margin-top: 8px;
+}
+
+.user-label {
+    display: block;
+}
+
+.user-panel .btn {
+    margin-top: 16px;
 }
 
 /* Unread notifications counter (placeholder until the notifications story) */
