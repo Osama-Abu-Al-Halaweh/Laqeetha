@@ -38,6 +38,18 @@ public class FoundItemsManagePageTests : IntegrationTestBase
         Assert.DoesNotContain("will appear here", html);
     }
 
+    // LAQ-87 (NFR-06): the page itself has a Claims Review button, because on a phone the links are behind the menu button.
+    [Fact]
+    public async Task Officer_SeesTheClaimsReviewButton_InThePageContent()
+    {
+        var officer = await AuthenticationHelper.LoginAsOfficerAsync(Factory);
+
+        var html = await officer.GetStringAsync("/FoundItems/Manage");
+
+        var content = html.Split("<main")[1];
+        Assert.Contains("<a class=\"btn btn-secondary\" href=\"/Claims/Review\">Claims Review</a>", content);
+    }
+
     // Each row links to the edit page only when the item is Available.
     [Fact]
     public async Task Script_LinksToEditForAvailableItemsOnly()

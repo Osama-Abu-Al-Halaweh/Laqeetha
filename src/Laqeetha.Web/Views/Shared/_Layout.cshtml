@@ -4,6 +4,10 @@
     var isStudent = User.IsInRole(AppRole.Student);
     var isOfficer = User.IsInRole(AppRole.SecurityOfficer);
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
+
+    // "page" for the link of the open page. For the other links null: then Razor leaves the attribute out.
+    string? Current(string url) =>
+        string.Equals(Context.Request.Path, url, StringComparison.OrdinalIgnoreCase) ? "page" : null;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -13,36 +17,53 @@
     @* Anti-forgery token: JavaScript sends it in the RequestVerificationToken header on POST, PUT and DELETE. *@
     <meta name="RequestVerificationToken" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
     <title>@ViewData["Title"] - Laqeetha</title>
+    @* An empty icon: without it every browser asks for /favicon.ico, which does not exist (404 in the console). *@
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
     <header class="site-header">
         <div class="container header-row">
-            <div>
+            <div class="brand-block">
                 <a class="brand" href="/">Laqeetha</a>
                 <span class="tagline">Campus Lost &amp; Found</span>
             </div>
 
-            @* Navigation bar (PG-16): the links depend on the role of the logged-in user. *@
-            <nav class="site-nav" aria-label="Main navigation">
+            @* Below 900px the links are in a panel that this button opens (menu.js). The dot is the sign for
+               unread notifications while the counter is not visible (unread-counter.js). *@
+            <button type="button" class="nav-toggle" data-menu-button aria-expanded="false" aria-controls="site-nav">
+                <span class="visually-hidden">Menu</span>
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
                 @if (isStudent)
                 {
-                    <a href="/FoundItems">Found Items</a>
-                    <a href="/LostReports/My">My Lost Reports</a>
-                    <a href="/Claims/My">My Claims</a>
-                    <a href="/Notifications">Notifications <span class="badge" id="unread-count">0</span></a>
+                    <span class="unread-dot" id="unread-dot" hidden>
+                        <span class="visually-hidden">You have unread notifications</span>
+                    </span>
+                }
+            </button>
+
+            @* Navigation bar (PG-16): the links depend on the role of the logged-in user. *@
+            <nav class="menu-panel site-nav" id="site-nav" aria-label="Main navigation">
+                @if (isStudent)
+                {
+                    <a href="/FoundItems" aria-current="@Current("/FoundItems")">Found Items</a>
+                    <a href="/LostReports/My" aria-current="@Current("/LostReports/My")">My Lost Reports</a>
+                    <a href="/Claims/My" aria-current="@Current("/Claims/My")">My Claims</a>
+                    <a href="/Notifications" aria-current="@Current("/Notifications")">Notifications <span class="badge" id="unread-count">0</span></a>
                 }
                 else if (isOfficer)
                 {
-                    <a href="/FoundItems/Manage">Found Items Management</a>
-                    <a href="/LostReports/All">Lost Reports</a>
-                    <a href="/Claims/Review">Claims Review</a>
+                    <a href="/FoundItems/Manage" aria-current="@Current("/FoundItems/Manage")">Found Items Management</a>
+                    <a href="/LostReports/All" aria-current="@Current("/LostReports/All")">Lost Reports</a>
+                    <a href="/Claims/Review" aria-current="@Current("/Claims/Review")">Claims Review</a>
                 }
 
                 @if (!isAuthenticated)
                 {
-                    <a href="/Account/Login">Login</a>
-                    <a href="/Account/Register">Register</a>
+                    <a href="/Account/Login" aria-current="@Current("/Account/Login")">Login</a>
+                    <a href="/Account/Register" aria-current="@Current("/Account/Register")">Register</a>
                 }
             </nav>
 

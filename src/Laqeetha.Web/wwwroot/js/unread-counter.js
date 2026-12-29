@@ -4,11 +4,16 @@
 // after it loads the list or marks a notification as read, so it never needs a second EP-24 call.
 const unreadCounter = (function () {
     const badge = document.getElementById("unread-count");
+    const dot = document.getElementById("unread-dot");
     let setByPage = false;
 
+    // The number next to Notifications, and the dot on the menu button of a narrow screen.
     function show(count) {
         if (badge) {
             api.setText(badge, count);
+        }
+        if (dot) {
+            dot.hidden = count === 0;
         }
     }
 

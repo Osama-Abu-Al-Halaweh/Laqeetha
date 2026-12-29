@@ -1,7 +1,50 @@
+@using Laqeetha.Web.Domain.Entities
 @{
     ViewData["Title"] = "Home";
 }
 
-<h1>Welcome to Laqeetha</h1>
-<p>The campus Lost &amp; Found system of Palestine Polytechnic University.</p>
-<p>Students report lost items and claim found items. Security Officers review claims and record handovers.</p>
+<section class="intro">
+    <h1>Welcome to Laqeetha</h1>
+    <p>The campus Lost &amp; Found system of Palestine Polytechnic University.</p>
+
+    @* The buttons fit the visitor. Nobody gets a link to a page of another role. *@
+    <div class="button-row">
+        @if (User.IsInRole(AppRole.Student))
+        {
+            <a class="btn" href="/FoundItems">Browse Found Items</a>
+            <a class="btn btn-secondary" href="/LostReports/Create">Report a Lost Item</a>
+        }
+        else if (User.IsInRole(AppRole.SecurityOfficer))
+        {
+            <a class="btn" href="/FoundItems/Manage">Found Items Management</a>
+            <a class="btn btn-secondary" href="/Claims/Review">Claims Review</a>
+        }
+        else
+        {
+            <a class="btn" href="/Account/Login">Log in</a>
+            <a class="btn btn-secondary" href="/Account/Register">Create an account</a>
+        }
+    </div>
+</section>
+
+<div class="role-cards">
+    <section class="card">
+        <h2>Students</h2>
+        <ul>
+            <li>Report a lost item and follow its status.</li>
+            <li>Search the items that were found on campus.</li>
+            <li>Claim an item with details that only the owner knows.</li>
+            <li>Get a notification when the claim is decided.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Security Officers</h2>
+        <ul>
+            <li>Register the items that were handed in to Security.</li>
+            <li>Read the lost reports of the students.</li>
+            <li>Compare each claim with the item, then approve or reject it.</li>
+            <li>Check the student's identity and record the handover.</li>
+        </ul>
+    </section>
+</div>

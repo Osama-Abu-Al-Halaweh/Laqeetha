@@ -4,7 +4,11 @@
 
 <h1>Found Items Management</h1>
 
-<p><a class="btn" href="/FoundItems/Create">Register Found Item</a></p>
+@* The Claims Review button keeps Record Handover within 3 clicks on a phone, where the links are behind the menu button (NFR-06). *@
+<p class="button-row">
+    <a class="btn" href="/FoundItems/Create">Register Found Item</a>
+    <a class="btn btn-secondary" href="/Claims/Review">Claims Review</a>
+</p>
 
 @* Messages of the Delete action (US-14): a success message, or the API message when the item cannot be deleted. *@
 <div id="page-messages">
