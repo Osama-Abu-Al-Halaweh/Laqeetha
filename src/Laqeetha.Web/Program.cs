@@ -11,8 +11,10 @@ using Laqeetha.Web.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Http.Metadata;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,6 +41,22 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "RequestVerificationToken";
+});
+
+// Swagger: the API documentation, generated from the API controllers and their attributes (the page is mapped below).
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Laqeetha API", Version = "v1", Description = ApiDocs.Description });
+
+    // Only the real API. Some page controllers also use attribute routes, for example /Claims/Review.
+    options.DocInclusionPredicate((_, api) => api.RelativePath!.StartsWith("api/"));
+
+    // The summaries start with the endpoint number, so this is the order EP-01, EP-02, ...
+    options.OrderActionsBy(api => api.ActionDescriptor.EndpointMetadata.OfType<IEndpointSummaryMetadata>().Single().Summary);
+
+    options.DescribeAllParametersInCamelCase();
+    options.SupportNonNullableReferenceTypes();
+    options.OperationFilter<JsonOnlyOperationFilter>();
 });
 
 // Clock: code that needs the current time asks for TimeProvider, so tests can replace it with a test clock.
@@ -177,6 +195,17 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseStaticFiles();
+
+// Swagger page: GET /swagger, open to everyone in every environment. It shows only what the public code already shows.
+// "Try it out" uses the login cookie of the browser, and the script adds the anti-forgery token (it is never skipped).
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.DocumentTitle = "Laqeetha API";
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Laqeetha API v1");
+    options.InjectJavascript("/js/swagger-antiforgery.js");
+    options.UseRequestInterceptor("(request) => { return addAntiforgeryToken(request); }");
+});
 
 app.UseRouting();
 

@@ -7,6 +7,8 @@ Course: Software Engineering Laboratory · Track B: Web Application
 **Live application: https://laqeetha.onrender.com**
 (free hosting: after 15 minutes without visitors, the first page takes about one minute)
 
+**API documentation (Swagger): https://laqeetha.onrender.com/swagger**
+
 > **Current status: Phase 4 (deployment and final defense), in progress.**
 > The application is implemented, tested and deployed.
 
@@ -46,6 +48,7 @@ There is no Administrator role.
 | Authentication | ASP.NET Core Cookie Authentication | In use |
 | Frontend | Razor Views with the JavaScript Fetch API calling `/api/...` | In use |
 | Design patterns | Repository, Factory ([docs/patterns.md](docs/patterns.md)) | In use |
+| API documentation | Swagger UI, generated from the code with Swashbuckle.AspNetCore | In use |
 | Tests | xUnit, Moq, Microsoft.AspNetCore.Mvc.Testing | In use |
 | Containers | Multi-stage Dockerfile, Docker Compose for local development | In use |
 | CI/CD | GitHub Actions: format check, build, tests, deployment | In use |
@@ -75,7 +78,7 @@ tests/Laqeetha.Tests/ Unit and integration tests
 
 | Document | Content |
 |---|---|
-| [docs/api/README.md](docs/api/README.md) | API documentation: a Postman collection with all 26 endpoints and a walkthrough |
+| [docs/api/README.md](docs/api/README.md) | API documentation: the Swagger page with all 26 endpoints, and a Postman collection with a full walkthrough |
 | [docs/deployment.md](docs/deployment.md) | How the live application is set up, deployed, checked and rolled back |
 | [docs/decisions/hosting.md](docs/decisions/hosting.md) | Why these hosting services were chosen |
 | [docs/patterns.md](docs/patterns.md) | The Repository and Factory patterns |
@@ -154,7 +157,7 @@ Stop with `Ctrl+C` (or `docker compose down`). `docker compose down -v` also del
 
 ## Tests
 
-584 automated tests: unit tests with mocked repositories, and integration tests that run the whole application with a real SQL Server.
+592 automated tests: unit tests with mocked repositories, and integration tests that run the whole application with a real SQL Server.
 
 The integration tests need a SQL Server and their own database. The database name must contain `Test`, because the tests delete data.
 With the `db` container, in PowerShell:
