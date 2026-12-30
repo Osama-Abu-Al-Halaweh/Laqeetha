@@ -14,7 +14,7 @@ Checks for the access matrix (FR-05), NFR-04 (plain text only) and NFR-06 (3-cli
 
 All tests pass: `dotnet test` runs 519 tests (484 before this ticket, 35 new) with 0 failures.
 
-**Note (2026-12-29):** the pages were restyled in LAQ-84 to LAQ-88, after the checks in this document. The results below are for the pages before that change. The check on the live site after the change is not done yet.
+**Note (2026-12-29):** the pages were restyled in LAQ-84 to LAQ-88, after the checks in this document. The results below are for the pages before that change. Reported by the team on 2026-12-30, after the restyle: the live site was opened on a computer and on a phone, and it works. Omar also tried it in Edge and Firefox, and it works. This was a general check: the 13 steps of 2026-12-29 (in [tt-20-results.md](tt-20-results.md)) were not repeated.
 On a phone the links are now behind a menu button, so the clicks of NFR-06 were counted again at 375 px wide, in Microsoft Edge on a computer with a separate demo database. The counting rule is the same, and opening the menu is one click:
 
 | Operation | Path at 375 px | Clicks |
