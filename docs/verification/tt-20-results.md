@@ -8,13 +8,13 @@ The access matrix, NFR-04 and NFR-06 are in [tt-23-results.md](tt-23-results.md)
 | Area | Result |
 |---|---|
 | NFR-05 search within 2 seconds with 1,000 items, one user | Passed in a **local measurement**: the slowest of 100 searches took 0.99 seconds. It was not measured with 1,000 items on the live system (see "What this does not prove"). |
-| NFR-07 main workflow in the browser | Passed in the two browsers we used: Chrome and Brave |
+| NFR-07 main workflow in the browser | The 13-step workflow passed in Chrome and Brave. Edge and Firefox were checked by Omar on 2026-12-30 (general check). |
 | NFR-09 main workflow on the live site for both actors | Passed. Checked by hand on 2026-12-29 |
 | NFR-10 every Business Rule has an automated test | Passed. BR-01 to BR-17 all have at least one test. One test was added for the second half of BR-02. |
 
 All tests pass: `dotnet test` runs 540 tests (539 before this ticket, 1 new) with 0 failures.
 
-**Note (2026-12-29):** the pages were restyled in LAQ-84 to LAQ-88, after the checks in this document. The results below are for the pages before that change. The check on the live site after the change is not done yet.
+**Note (2026-12-29):** the pages were restyled in LAQ-84 to LAQ-88, after the checks in this document. The results below are for the pages before that change. Reported by the team on 2026-12-30, after the restyle: the live site was opened on a computer and on a phone, and it works. Omar also tried it in Edge and Firefox, and it works. This was a general check: the 13 steps of 2026-12-29 were not repeated.
 
 ## NFR-05: search time
 

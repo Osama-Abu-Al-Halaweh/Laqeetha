@@ -52,8 +52,11 @@ Controller  ->  Service (business rules)  ->  Repository interface  ->  EF Core 
 ### How it is used
 
 ```
-Claim operation (approve / reject / handover)  ->  INotificationFactory.Create(claim, type)  ->  Notification
-                                               ->  INotificationRepository.Add(notification)
+Approve a claim  ->  INotificationFactory.Create(claim, ClaimApproved)  ->  Notification for the student
+                 ->  INotificationFactory.Create(other, ClaimClosed)    ->  Notification for each other pending claim
+Reject a claim   ->  INotificationFactory.Create(claim, ClaimRejected)  ->  Notification for the student
+
+Each notification  ->  INotificationRepository.Add(notification)
 ```
 
 - `NotificationFactory` is the **only** place that creates `Notification` entities. Given a claim and an outcome
@@ -66,7 +69,7 @@ Claim operation (approve / reject / handover)  ->  INotificationFactory.Create(c
 
 ### Why we chose it
 
-1. **One place for creation rules:** the three claim outcomes (approve, reject, handover) all create notifications;
+1. **One place for creation rules:** the three claim outcomes (approved, rejected and closed) all create notifications;
    the factory makes sure each one is built the same way, so a rule changes in one place.
 2. **Simpler services:** the service that runs a claim operation decides *when* a notification is needed, the factory decides *how* it is built.
 3. **Testability:** the factory is tested on its own with a test clock, and services can use a mocked `INotificationFactory`.
